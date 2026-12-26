@@ -17,7 +17,8 @@ export function ResultView({ check, onChange }: { check: Check; onChange: (c: Ch
   const [busy, setBusy] = useState(false);
   const finished = check.status === "done";
   const risky = result.risk !== "low";
-  const phrases = [
+  const spam = result.kind === "spam";
+  const phrases = !risky ? [] : [
     ...result.signs.map((s) => s.quote),
     ...result.quotes,
     ...result.links.filter((l) => l.risk === "high").map((l) => l.link),
@@ -46,9 +47,11 @@ export function ResultView({ check, onChange }: { check: Check; onChange: (c: Ch
 
   return (
     <article>
-      <header className={`${TONE[result.risk]} text-paper`}>
+      <header className={`${spam ? "bg-spam" : TONE[result.risk]} text-paper`}>
         <div className="mx-auto max-w-5xl px-5 py-8">
-          <h2 className="text-4xl leading-tight font-extrabold sm:text-5xl">{t.risk[result.risk]}</h2>
+          <h2 className="text-4xl leading-tight font-extrabold sm:text-5xl">
+            {spam ? t.spam : t.risk[result.risk]}
+          </h2>
           {result.explanation && check.language === "en" && (
             <p className="mt-3 max-w-prose text-xl">{result.explanation}</p>
           )}

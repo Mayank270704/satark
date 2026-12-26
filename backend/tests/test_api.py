@@ -51,6 +51,14 @@ def test_safe_message(client):
     assert answer.status_code == 409
 
 
+def test_spam_is_named(client):
+    check = finish(client, "Hey! Book bus tickets with the Student Special Offer and save up to "
+                           "Rs. 400! Use Code: STUDENT and book now! u3.mnge.co/ckF17ua")
+    assert check["result"]["risk"] == "low"
+    assert check["result"]["headline"] == "This looks like spam"
+    assert "own app" in " ".join(check["result"]["steps"])
+
+
 def test_hinglish_steps(client):
     assert finish(client, SCAM, "hi")["result"]["steps"] != finish(client, SCAM)["result"]["steps"]
 

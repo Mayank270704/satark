@@ -34,7 +34,7 @@ from .paths import REPORTS
 from .prompts import active_versions
 from .report import Loss, draft_complaint
 from .text import redact, tidy
-from .verdict import HEADLINE, LOW
+from .verdict import HEADLINE, LOW, SPAM
 
 log = logging.getLogger(__name__)
 workers = ThreadPoolExecutor(max_workers=4)
@@ -129,9 +129,11 @@ class Vote(BaseModel):
 def _public(state: dict) -> dict:
     """The part of the graph state that the page shows."""
     return {
-        "risk": state["risk"], "headline": HEADLINE[state["risk"]], "kind": state.get("kind", ""),
+        "risk": state["risk"],
+        "headline": SPAM if state.get("kind") == "spam" else HEADLINE[state["risk"]],
+        "kind": state.get("kind", ""),
         "signs": state["signs"], "links": state["links"],
-        "quotes": (state.get("analysis") or {}).get("quotes", []),
+        "quotes": (state.get("analysis") or {}).get("quotes", []) if state["risk"] != LOW else [],
         "explanation": state.get("explanation", ""), "similar": state.get("similar", []),
         "sources": state.get("sources", []), "situation": state["situation"],
         "steps": state.get("steps", []), "used_llm": state["used_llm"],

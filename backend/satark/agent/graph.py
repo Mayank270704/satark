@@ -27,7 +27,7 @@ from ..prompts import load_prompt
 from ..signals import as_dicts, find_signs
 from ..text import find_links
 from ..tracing import trace
-from ..verdict import CAUTION, LIKELY, LOW, decide
+from ..verdict import CAUTION, LIKELY, LOW, decide, is_spam
 from .state import Analysis, CheckState
 from .tools import TOOLS
 
@@ -51,8 +51,8 @@ def quick_check(state: CheckState) -> dict:
         links = [check_link(link) for link in find_links(message)[:5]]
         risk = decide(message, p["scam"], signs, links)
         span.output = {"probabilities": p, "signs": [s["name"] for s in signs], "risk": risk}
-    return {"scam_probability": p["scam"], "signs": signs, "links": links, "risk": risk,
-            "rounds": 0, "analysis": None, "used_llm": False, "situation": "nothing"}
+    return {"scam_probability": p["scam"], "probabilities": p, "signs": signs, "links": links,
+            "risk": risk, "rounds": 0, "analysis": None, "used_llm": False, "situation": "nothing"}
 
 
 def investigate(state: CheckState) -> dict:
@@ -124,7 +124,8 @@ def decide_risk(state: CheckState) -> dict:
         sees_scam = bool(analysis and analysis["is_scam"] and analysis["quotes"])
         if risk == LOW and sees_scam and state["scam_probability"] >= LIKELY:
             risk = CAUTION
-        kind = "not_a_scam" if risk == LOW else _kind(state, analysis)
+        spam = is_spam(state["message"], risk, state["probabilities"])
+        kind = _kind(state, analysis) if risk != LOW else "spam" if spam else "not_a_scam"
         # Shown only when the LLM and the verdict agree. "No clear signs" needs no LLM text.
         agrees = analysis and analysis["is_scam"] and risk != LOW
         explanation = analysis["explanation"] if agrees else ""
@@ -136,7 +137,7 @@ def decide_risk(state: CheckState) -> dict:
         similar = [] if risk == LOW else similar_reports(state["message"], 1)
         span.output = {"risk": risk, "kind": kind, "raised": risk != state["risk"]}
     return {"risk": risk, "kind": kind, "explanation": explanation, "sources": sources,
-            "similar": similar, "steps": steps_for("nothing", risk, state["language"])}
+            "similar": similar, "steps": steps_for("nothing", risk, state["language"], spam)}
 
 
 def ask_user(state: CheckState) -> dict:

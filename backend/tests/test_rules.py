@@ -2,7 +2,7 @@ import pytest
 
 from satark.links import check_link
 from satark.signals import find_signs
-from satark.verdict import CAUTION, HIGH, LOW, decide
+from satark.verdict import CAUTION, HIGH, LOW, decide, is_spam
 
 
 @pytest.mark.parametrize(("link", "risk"), [
@@ -50,3 +50,13 @@ def test_verdict():
     assert decide("hello", 0.1, strong, []) == CAUTION
     assert decide("hello", 0.9, weak, []) == CAUTION
     assert decide("hello", 0.9, [], []) == LOW  # it asks for nothing
+
+
+def test_spam_never_hides_a_risk():
+    promo = {"promo": 0.9, "safe": 0.05, "scam": 0.05}
+    safe = {"promo": 0.1, "safe": 0.8, "scam": 0.1}
+    assert is_spam("hello", LOW, promo)
+    assert is_spam("Kapdon par 40% tak ki chhoot", LOW, safe)
+    assert not is_spam("Kal milte hain", LOW, safe)
+    assert not is_spam("Flat 50% off", HIGH, promo)
+    assert not is_spam("Flat 50% off", CAUTION, promo)

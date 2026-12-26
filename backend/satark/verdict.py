@@ -11,6 +11,22 @@ HEADLINE = {
     CAUTION: "Be careful with this message",
     LOW: "No clear signs of a scam",
 }
+SPAM = "This looks like spam"
+
+
+# Words of an offer. They only separate spam from ordinary messages and never lower the risk.
+OFFER = re.compile(
+    r"\b\d{1,3} ?% (?:tak )?(?:ki )?(?:off|discount|chhoot|cashback|scholarship)\b|"
+    r"\b(?:flat|upto|up to)\b[^.\n]{0,15}\b(?:off|discount|cashback)\b|"
+    r"\b(?:buy ?\d,? (?:and |& )?get ?\d|coupon|promo code|use code|chhoot|admissions? open|"
+    r"enroll? (?:now|today)|shop now|order now|book now|limited (?:period|seats)|t ?& ?c apply|"
+    r"welcome bonus|free demo)\b|छूट", re.IGNORECASE)
+
+
+def is_spam(text: str, risk: str, probabilities: dict[str, float]) -> bool:
+    """Unwanted advertising: no trick was found, but it is not an ordinary message either."""
+    promo = max(probabilities, key=probabilities.get) == "promo"
+    return risk == LOW and (promo or bool(OFFER.search(text)))
 
 
 def wants_action(text: str, links: list[dict]) -> bool:

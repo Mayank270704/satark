@@ -31,6 +31,7 @@ class CheckState(MessagesState):
     message: str  # redacted before it gets here
     language: str
     scam_probability: float
+    probabilities: dict[str, float]
     signs: list[dict]
     links: list[dict]
     rounds: int

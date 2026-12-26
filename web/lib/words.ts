@@ -3,7 +3,7 @@ import type { Language, Risk, Situation } from "./api";
 type Words = {
   title: string; intro: string; placeholder: string; label: string; check: string;
   checking: string; examples: string; privacy: string; again: string; deeper: string;
-  risk: Record<Risk, string>; why: string; whyLow: string; links: string; steps: string;
+  risk: Record<Risk, string>; spam: string; why: string; whyLow: string; links: string; steps: string;
   done: string; situations: Record<Situation, string>; advice: string; similar: string;
   right: string; yes: string; no: string; thanks: string; failed: string; received: string;
   complaint: string; emergency: string;
@@ -21,6 +21,7 @@ export const WORDS: Record<Language, Words> = {
       high: "This looks like a scam", caution: "Be careful with this message",
       low: "No clear signs of a scam",
     },
+    spam: "This looks like spam",
     why: "Why", whyLow: "What we checked", links: "Links", steps: "What to do now",
     done: "What have you done so far?",
     situations: {
@@ -43,6 +44,7 @@ export const WORDS: Record<Language, Words> = {
       high: "Ye scam lagta hai", caution: "Is message se savdhan rahein",
       low: "Scam ka koi saaf nishaan nahi mila",
     },
+    spam: "Ye spam lagta hai",
     why: "Kyon", whyLow: "Humne kya dekha", links: "Links", steps: "Ab kya karein",
     done: "Aapne ab tak kya kiya hai?",
     situations: {

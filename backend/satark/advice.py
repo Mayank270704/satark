@@ -26,6 +26,14 @@ STEPS = {
             "Satark reads only the text. If you did not expect the message, check with the sender "
             "in another way before you pay or share anything.",
         ],
+        "nothing_spam": [
+            "It looks like unwanted advertising. No trick was found in it, but do not trust it "
+            "just because it names a company.",
+            "Do not open its link. If you want the offer, open the company's own app or type its "
+            "website yourself.",
+            "Be extra careful with adverts for loans, betting and quick money.",
+            "To stop such messages, block the sender or turn on Do Not Disturb by calling 1909.",
+        ],
         "nothing": [
             "Do not click, reply, call back or pay.",
             "To check if it is true, open the company's own app or type its website yourself.",
@@ -63,6 +71,15 @@ STEPS = {
             "Satark sirf text padhta hai. Agar message ki ummeed nahi thi, to paise dene ya kuch "
             "share karne se pehle bhejne wale se kisi aur tareeke se pooch lein.",
         ],
+        "nothing_spam": [
+            "Ye advertising lagti hai. Isme koi dhokha nahi mila, par sirf company ka naam dekh "
+            "kar bharosa na karein.",
+            "Iska link na kholein. Offer chahiye to company ka apna app kholein ya website khud "
+            "type karein.",
+            "Loan, betting aur jaldi paise kamane wale ads se khaas savdhan rahein.",
+            "Aise messages rokne ke liye sender ko block karein ya 1909 par call karke Do Not "
+            "Disturb chalu karein.",
+        ],
         "nothing": [
             "Link par click na karein, reply na karein, call na karein aur paise na bhejein.",
             "Sach jaanne ke liye company ka apna app kholein ya website khud type karein.",
@@ -98,6 +115,8 @@ STEPS = {
 }
 
 
-def steps_for(situation: str, risk: str, language: str) -> list[str]:
-    key = "nothing_low" if situation == "nothing" and risk == "low" else situation
+def steps_for(situation: str, risk: str, language: str, spam: bool = False) -> list[str]:
+    key = situation
+    if situation == "nothing" and risk == "low":
+        key = "nothing_spam" if spam else "nothing_low"
     return STEPS[language][key]

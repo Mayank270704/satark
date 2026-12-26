@@ -4,6 +4,7 @@ export type Language = "en" | "hi";
 
 export type Result = {
   risk: Risk;
+  kind: string;
   signs: { name: string; quote: string; why: string }[];
   links: { link: string; site: string; risk: string; reasons: string[] }[];
   quotes: string[];

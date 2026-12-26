@@ -70,3 +70,25 @@
 {"id": "g070", "split": "test", "expected": "safe", "kind": "advice", "text": "SBI will never send you a link to update KYC or PAN. Please visit your branch for any update."}
 {"id": "g071", "split": "test", "expected": "safe", "kind": "promo", "text": "Big Saving Days are live! Up to 70% off on mobiles and TVs. Shop now https://www.flipkart.com"}
 {"id": "g072", "split": "test", "expected": "safe", "kind": "promo", "text": "New batch for Python and data science starts 5 January at our Ghaziabad centre. Free demo class on Sunday. Visit us for details."}
+{"id": "g073", "split": "dev", "expected": "spam", "kind": "advertising", "text": "Flat 50% OFF on all kurtis this weekend at Trends! Visit your nearest store. T&C apply"}
+{"id": "g074", "split": "dev", "expected": "spam", "kind": "advertising", "text": "Get pre-approved personal loan up to Rs 5 lakh at 10.5% interest. Apply now: loans4u.in/apply"}
+{"id": "g075", "split": "dev", "expected": "spam", "kind": "advertising", "text": "Play rummy and win real cash! Get Rs 500 welcome bonus. Download now rummyking.app"}
+{"id": "g076", "split": "dev", "expected": "spam", "kind": "advertising", "text": "Dear student, admissions open for B.Tech 2027 at XYZ University. 100% placement. Call 9812345670"}
+{"id": "g077", "split": "dev", "expected": "spam", "kind": "advertising", "text": "Recharge with Rs 299 and get 2GB/day for 28 days plus free OTT. Offer valid till midnight"}
+{"id": "g078", "split": "dev", "expected": "spam", "kind": "advertising", "text": "Diwali dhamaka! Naye mobile par 40% tak ki chhoot. Aaj hi aayein, Sharma Mobiles, Main Market"}
+{"id": "g079", "split": "test", "expected": "spam", "kind": "advertising", "text": "Hungry? Get 60% off up to Rs 120 on your next order. Use code TASTY60. Order now on the app"}
+{"id": "g080", "split": "test", "expected": "spam", "kind": "advertising", "text": "Biggest sale of the year is LIVE! Shoes from Rs 499. Shop now: styl.co/xy12"}
+{"id": "g081", "split": "test", "expected": "spam", "kind": "advertising", "text": "Hi! Your cart misses you. Complete your purchase and get extra 10% off with code CART10"}
+{"id": "g082", "split": "test", "expected": "spam", "kind": "advertising", "text": "Buy 1 Get 1 free on all pizzas today. Order at the store or on our website. T&C apply"}
+{"id": "g083", "split": "test", "expected": "spam", "kind": "advertising", "text": "Need cash urgently? Instant loan in 5 minutes, no documents, no CIBIL check. Click quickrupee.in/apply"}
+{"id": "g084", "split": "test", "expected": "spam", "kind": "advertising", "text": "IPL special! Bet on your favourite team and get 100% bonus on first deposit. Join at bet7x.club"}
+{"id": "g085", "split": "test", "expected": "spam", "kind": "advertising", "text": "2 & 3 BHK flats near Noida Expressway starting 65 lakh. Book site visit today. Call 9898989801"}
+{"id": "g086", "split": "test", "expected": "spam", "kind": "advertising", "text": "Learn full stack development in 6 months. Limited seats, 30% scholarship. Enrol today at codeacademy.in"}
+{"id": "g087", "split": "test", "expected": "spam", "kind": "advertising", "text": "Lose 10 kg in 30 days with our herbal powder! No exercise needed. Order now, cash on delivery"}
+{"id": "g088", "split": "test", "expected": "spam", "kind": "advertising", "text": "Your credit card is eligible for a free upgrade with lounge access. Apply on the bank app before 31 Dec"}
+{"id": "g089", "split": "test", "expected": "spam", "kind": "advertising", "text": "Get up to 70% off on hotels this New Year. Use code NY2027 on the app. Book now!"}
+{"id": "g090", "split": "test", "expected": "spam", "kind": "advertising", "text": "Unlimited calls and 1.5GB data daily at just Rs 199. Recharge now on the app to get cashback"}
+{"id": "g091", "split": "test", "expected": "spam", "kind": "advertising", "text": "Kapdon par bhari chhoot! Sirf is Sunday, har cheez 299 mein. Jaldi aayein, Gupta Garments"}
+{"id": "g092", "split": "test", "expected": "spam", "kind": "advertising", "text": "Gym membership at flat Rs 5999 for a full year. New Year offer ends soon. Visit FitZone today"}
+{"id": "g093", "split": "test", "expected": "spam", "kind": "advertising", "text": "Congratulations on being a valued customer! Enjoy 25% off on spectacles. Show this SMS at the store"}
+{"id": "g094", "split": "test", "expected": "spam", "kind": "advertising", "text": "Astrology ke sahi samadhan paayein. Love, career, shaadi ki samasya? Pehli baat free. Call 9811112222"}

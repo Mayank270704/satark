@@ -52,6 +52,10 @@ If the LLM is slow, broken or switched off, the check still finishes with the fi
 The classifier alone suspects almost every bank or delivery message. The rules fix that, because a
 scam also has to ask for something: money, a code, an app, a click or a call.
 
+Satark also names spam, such as sale offers, loan adverts and betting invites. On 16 more messages
+written as spam it named 11 as spam, was unsure about 3 and called 2 ordinary. It called 1 of 27
+ordinary safe messages spam. A message with scam signs is always shown as a scam, never as spam.
+
 Llama caught the two scams that the rules missed and wrote an explanation for 22 of the 27 scams. It
 also raised one false alarm: it saw a link in a real bank alert that has none. That leaves 26 of 29
 safe messages right, just under the 90% limit, so the release gate fails with Llama on. The gate in
@@ -132,7 +136,8 @@ Run these from the `backend` folder.
 ## LLMOps
 
 - **Tracing:** every step saves its time, tokens, output and errors. `/dev` sums them up.
-- **Test set:** `data/eval/golden.jsonl`, split into 16 messages for tuning and 56 for scoring.
+- **Test set:** `data/eval/golden.jsonl`, split into 16 messages for tuning and 56 for scoring, plus
+  6 and 16 spam messages.
 - **Prompt versions:** `backend/satark/prompts/`. Each check records the versions it used, and
   `active.yaml` switches between them.
 - **Safety:** private details are hidden before storage, tools can only read, and code decides the
