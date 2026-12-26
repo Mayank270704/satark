@@ -1,0 +1,77 @@
+# Short summaries of official or bank advice, written for this project. Each one links to its source.
+# Checked on 2026-12-26.
+- id: report-1930
+  title: Report cyber fraud quickly
+  text: If money was lost to an online fraud, call the national cybercrime helpline 1930 or report it at cybercrime.gov.in. Tell your bank as well.
+  source: Ministry of Home Affairs
+  url: https://pib.gov.in/PressReleasePage.aspx?PRID=2020570
+- id: digital-arrest
+  title: There is no such thing as a digital arrest
+  text: CBI, police, customs, ED and judges do not arrest people over video calls. Callers who say your parcel had drugs, or that a case is filed on your Aadhaar, and then demand money are criminals. Do not panic. Report it on 1930 or cybercrime.gov.in.
+  source: I4C advisory, reported by ThePrint
+  url: https://theprint.in/india/cbi-ed-police-dont-arrest-people-through-video-calls-indian-cyber-crime-coordination-centre/2299608
+- id: parcel-police
+  title: Fake police calls about parcels and relatives
+  text: Criminals pose as police, CBI, NCB, RBI or ED officers. They say a parcel with drugs or fake passports was sent in your name, or that a relative is in custody, and ask for money to settle the case.
+  source: Ministry of Home Affairs
+  url: https://pib.gov.in/PressReleasePage.aspx?PRID=2020570
+- id: upi-pin
+  title: A UPI PIN only sends money
+  text: You enter a UPI PIN only to send money, never to receive it. Scan a QR code only to pay. Check the receiver's name before paying, and never share your PIN.
+  source: NPCI, UPI Safety Shield
+  url: https://npci.org.in/what-we-do/upi/upi-safety-shield
+- id: screen-sharing
+  title: Do not install screen sharing apps for strangers
+  text: Do not download screen sharing or SMS forwarding apps when an unknown person asks you to. They let the person see your codes and control your payments.
+  source: NPCI, UPI Safety Shield
+  url: https://npci.org.in/what-we-do/upi/upi-safety-shield
+- id: bank-in
+  title: Real bank websites end in .bank.in
+  text: RBI told banks to move their websites to addresses ending in .bank.in by 31 October 2025. Only banks can register these. Be suspicious of a bank KYC or PAN link with any other ending, and type the address yourself.
+  source: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12837
+- id: phishing
+  title: Fake bank and shopping links
+  text: Fraudsters send links by SMS, email and chat that open copies of bank or shopping websites. A PIN or OTP typed there goes to the fraudster. Banks rarely call to ask for customer details, so treat such calls as suspicious.
+  source: RBI BE(A)WARE booklet, summarised by TaxGuru
+  url: https://taxguru.in/rbi/rbi-beaware-aware-beware-booklet-frauds.html
+- id: loans
+  title: Instant loan offers
+  text: Be careful with loans promised in minutes or with a charge to pay first. Confirm the offer with the bank or finance company through its own website, not through the SMS.
+  source: RBI BE(A)WARE booklet, summarised by TaxGuru
+  url: https://taxguru.in/rbi/rbi-beaware-aware-beware-booklet-frauds.html
+- id: bank-liability
+  title: Your protection for frauds from 1 January 2027
+  text: New RBI rules cover electronic transactions made on or after 1 January 2027. If a third party caused the fraud and you report it within five calendar days, you have zero liability. For some small losses up to Rs 50,000 there is a one-time compensation if you report to the bank and to 1930 or the cybercrime portal within five days.
+  source: Reserve Bank of India
+  url: https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543
+- id: jobs
+  title: Fake job offers
+  text: Requests for money or bank details, and emails from free or unofficial addresses, are red flags for fake job offers. An offer that sounds too good to be true is probably a fraud.
+  source: Department of Telecommunications, Sanchar Saathi
+  url: https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeJobCalls.pdf
+- id: investment
+  title: Fake trading apps and tip groups
+  text: Promises of high returns with little risk, profit screenshots, "professors" in WhatsApp groups and trading apps sent as links are signs of an investment scam. Victims are often asked for more charges when they try to withdraw.
+  source: Department of Telecommunications, Sanchar Saathi
+  url: https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf
+- id: apk
+  title: Do not open APK files from chats
+  text: An APK file sent on WhatsApp can install a harmful app that reads your messages and calls or gives remote access. Do not open, forward or download it. Delete the message and turn off automatic downloads.
+  source: UCO Bank security advisory
+  url: https://ucobank.com/documents/d/guest/security-advisory-beware-of-apk-files
+- id: electricity
+  title: Electricity disconnection messages
+  text: Electricity companies say not to click links or call numbers in disconnection messages. Their staff never ask for bank details, CVV or OTP. Pay only on the company's own app or website.
+  source: BSES and TPDDL advice, reported by ThePrint
+  url: https://theprint.in/india/electricity-bill-scam-delhi-discoms-urge-consumers-to-exercise-caution-follow-safety-tips/2167243
+- id: sim
+  title: TRAI does not disconnect numbers
+  text: TRAI does not contact people about disconnecting their mobile number and has not allowed anyone else to do so. Treat such calls and messages as fraud and report them on Chakshu.
+  source: TRAI
+  url: https://trai.gov.in/sites/default/files/PR_No.26of2024.pdf
+- id: chakshu
+  title: Report a suspicious message on Chakshu
+  text: If you have not lost money, you can report a suspicious call, SMS or WhatsApp message on Chakshu, part of the Sanchar Saathi portal.
+  source: Government of India services portal
+  url: https://services.india.gov.in/service/detail/chakshu-report-suspected-fraud-communication

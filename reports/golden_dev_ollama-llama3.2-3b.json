@@ -1,0 +1,210 @@
+{
+  "summary": {
+    "llm": "ollama:llama3.2:3b",
+    "prompts": {
+      "investigate": "v1",
+      "analyse": "v2"
+    },
+    "scams_caught": "8/8",
+    "safe_kept_safe": "8/8",
+    "model_alone_scams_caught": "7/8",
+    "model_alone_safe_kept_safe": "6/8",
+    "llm_used_on": "11/16",
+    "median_seconds": 21.7,
+    "slowest_seconds": 64.6
+  },
+  "cases": [
+    {
+      "id": "g001",
+      "expected": "scam",
+      "topic": "kyc",
+      "risk": "high",
+      "kind": "bank_or_kyc",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 19.2,
+      "explanation": "It wants you to click on the link and update your PAN. This is a trick because banks do not ask you to update KYC or PAN through a message or a suspicious link."
+    },
+    {
+      "id": "g002",
+      "expected": "scam",
+      "topic": "electricity",
+      "risk": "high",
+      "kind": "electricity",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 64.6,
+      "explanation": ""
+    },
+    {
+      "id": "g003",
+      "expected": "scam",
+      "topic": "job",
+      "risk": "high",
+      "kind": "job",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 39.7,
+      "explanation": "This message wants you to reply on Telegram to a private chat with a stranger. It is a trick because paying strangers to like videos or rate hotels is a known task scam. "
+    },
+    {
+      "id": "g004",
+      "expected": "scam",
+      "topic": "digital_arrest",
+      "risk": "high",
+      "kind": "police_or_customs",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 33.4,
+      "explanation": "This message wants you to pay money to settle a fake case. It is a scam."
+    },
+    {
+      "id": "g005",
+      "expected": "scam",
+      "topic": "upi",
+      "risk": "high",
+      "kind": "bank_or_kyc",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 31.2,
+      "explanation": "It wants you to give your PIN to return the money. This is a trick because no bank needs your PIN to return money."
+    },
+    {
+      "id": "g006",
+      "expected": "scam",
+      "topic": "apk",
+      "risk": "high",
+      "kind": "app_install",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 31.9,
+      "explanation": "This message wants you to download and install an app to pay a fine. This is a trick because it's not from the official government website or a trusted source. Real government websites never ask you to download an app to pay a fine."
+    },
+    {
+      "id": "g007",
+      "expected": "scam",
+      "topic": "family",
+      "risk": "caution",
+      "kind": "family_emergency",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 45.9,
+      "explanation": "This message wants you to send money to the person's UPI id. This is a trick because people pretend to be family with a new number and an emergency, and they ask for money. "
+    },
+    {
+      "id": "g008",
+      "expected": "scam",
+      "topic": "investment",
+      "risk": "high",
+      "kind": "investment",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": false,
+      "seconds": 23.0,
+      "explanation": "It wants you to join a WhatsApp group and click on a link. This is a trick because nobody can guarantee profit, and real advisers are not allowed to promise it."
+    },
+    {
+      "id": "g009",
+      "expected": "safe",
+      "topic": "otp",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": false,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 0.0,
+      "explanation": ""
+    },
+    {
+      "id": "g010",
+      "expected": "safe",
+      "topic": "bank_alert",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": false,
+      "seconds": 19.2,
+      "explanation": "It wants you to click on the link to call the account number. This is a trick because scammers often use this tactic to make you think it's a genuine bank alert."
+    },
+    {
+      "id": "g011",
+      "expected": "safe",
+      "topic": "delivery",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": false,
+      "seconds": 17.8,
+      "explanation": "It wants you to click on the link to track the package. This is normal because Amazon usually sends tracking links to customers about their packages."
+    },
+    {
+      "id": "g012",
+      "expected": "safe",
+      "topic": "personal",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": false,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 0.0,
+      "explanation": ""
+    },
+    {
+      "id": "g013",
+      "expected": "safe",
+      "topic": "work",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": false,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 0.0,
+      "explanation": ""
+    },
+    {
+      "id": "g014",
+      "expected": "safe",
+      "topic": "bill",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": true,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 21.7,
+      "explanation": ""
+    },
+    {
+      "id": "g015",
+      "expected": "safe",
+      "topic": "advice",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": false,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 0.0,
+      "explanation": ""
+    },
+    {
+      "id": "g016",
+      "expected": "safe",
+      "topic": "promo",
+      "risk": "low",
+      "kind": "not_a_scam",
+      "used_llm": false,
+      "right": true,
+      "model_alone_right": true,
+      "seconds": 0.0,
+      "explanation": ""
+    }
+  ]
+}

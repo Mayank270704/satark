@@ -1,0 +1,86 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "epochs": 3,
+  "rate": 5e-05,
+  "train_rows": 8919,
+  "minutes": 24.4,
+  "device": "cpu",
+  "validation_macro_f1": 0.9616,
+  "test": {
+    "macro_f1": 0.9673,
+    "per_label": {
+      "safe": {
+        "precision": 0.974,
+        "recall": 0.987,
+        "f1-score": 0.98,
+        "messages": 1006
+      },
+      "promo": {
+        "precision": 0.942,
+        "recall": 0.988,
+        "f1-score": 0.964,
+        "messages": 82
+      },
+      "scam": {
+        "precision": 0.974,
+        "recall": 0.941,
+        "f1-score": 0.957,
+        "messages": 525
+      }
+    },
+    "confusion_rows_true_columns_predicted": {
+      "labels": [
+        "safe",
+        "promo",
+        "scam"
+      ],
+      "counts": [
+        [
+          993,
+          1,
+          12
+        ],
+        [
+          0,
+          81,
+          1
+        ],
+        [
+          27,
+          4,
+          494
+        ]
+      ]
+    }
+  },
+  "test_by_source": {
+    "india_sms": {
+      "correct": 0.996,
+      "messages": 225
+    },
+    "reported_india": {
+      "correct": 0.971,
+      "messages": 207
+    },
+    "reported_world": {
+      "correct": 0.921,
+      "messages": 317
+    },
+    "synthetic_safe": {
+      "correct": 0.944,
+      "messages": 214
+    },
+    "synthetic_scam": {
+      "correct": 1.0,
+      "messages": 1
+    },
+    "uci_sms": {
+      "correct": 0.998,
+      "messages": 649
+    }
+  },
+  "golden_test_model_alone": {
+    "scams_caught": "22/27",
+    "safe_kept_safe": "20/29"
+  }
+}

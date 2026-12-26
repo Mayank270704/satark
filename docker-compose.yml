@@ -1,0 +1,35 @@
+# Database, API and website together. Ollama runs on your own machine, outside Docker.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: satark
+      POSTGRES_PASSWORD: satark
+      POSTGRES_DB: satark
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U satark"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment:
+      SATARK_DATABASE_URL: postgresql+psycopg://satark:satark@db/satark
+      SATARK_OLLAMA_URL: http://host.docker.internal:11434
+      SATARK_LLM: ${SATARK_LLM:-off}
+      SATARK_EMBEDDINGS: ${SATARK_EMBEDDINGS:-off}
+      SATARK_ADMIN_TOKEN: ${SATARK_ADMIN_TOKEN:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  web:
+    build: ./web
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  db:
